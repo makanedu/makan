@@ -46,6 +46,16 @@ html{scroll-padding-top:96px}
 /* --- audit fix: error 20 --- */
 .mk2-hero-logo{height:180px!important}
 @media (max-width:760px){.mk2-hero-logo{height:96px!important}}
+/* --- langfix2: balance home-row cards + featured section (spacing/alignment only) --- */
+/* home-row: make each card a flex column so content distributes and buttons align */
+.mk2-home-row .mk2-proft{display:flex;flex-direction:column}
+.mk2-home-row .mk2-proft>div{flex:1;align-content:center}
+.mk2-home-row .mk2-subjects{display:flex;flex-direction:column}
+.mk2-home-row .mk2-subj-grid{flex:1;align-content:center}
+/* numbers card: center each stat (number + label) inside its cell + gap between them */
+.mk2-home-row .stats-grid>div{display:flex;align-items:center;justify-content:center;gap:6px}
+/* featured section: equalize the two cards (remove mk-empty 8px margins) + center left card content */
+.mk-featured2 .mk-empty{margin:0;justify-content:center}
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
   <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">

@@ -1,16 +1,20 @@
 /* مكان — service worker
    نسخة واحدة بتحل محل القديمة، وكاش قديم بيتشال عند التحديث. */
-const VERSION = 'makan-2';
+const VERSION = 'makan-1';
 const CORE = `core-${VERSION}`;
 const RUNTIME = `rt-${VERSION}`;
 
+/* App root from the worker's own scope: '/' on the custom domain,
+   '/makan/' on the project site — so the same file works in both contexts. */
+const BASE = self.registration.scope;
+const abs = (p) => new URL(p, BASE).href;
 const CORE_FILES = [
-    '/',
-    '/index.html',
-    '/offline.html',
-    '/manifest.webmanifest',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
+    BASE,
+    abs('index.html'),
+    abs('offline.html'),
+    abs('manifest.webmanifest'),
+    abs('icons/icon-192.png'),
+    abs('icons/icon-512.png'),
 ];
 
 self.addEventListener('install', (event) => {
@@ -46,11 +50,11 @@ self.addEventListener('fetch', (event) => {
             try {
                 const fresh = await fetch(req);
                 const cache = await caches.open(CORE);
-                cache.put('/index.html', fresh.clone()).catch(() => null);
+                cache.put(abs('index.html'), fresh.clone()).catch(() => null);
                 return fresh;
             } catch (e) {
                 const cache = await caches.open(CORE);
-                return (await cache.match('/index.html')) || (await cache.match('/offline.html')) || Response.error();
+                return (await cache.match(abs('index.html'))) || (await cache.match(abs('offline.html'))) || Response.error();
             }
         })());
         return;

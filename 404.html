@@ -25,6 +25,27 @@
   .mk-pwa .yes{background:#fff;color:#0B5D53}
   .mk-pwa .no{background:rgba(255,255,255,.16);color:#fff}
   @media (min-width:900px){ .mk-pwa{inset-inline:auto;right:24px;left:auto;max-width:420px} }
+/* --- audit fix: error 2 --- */
+.mk-session-bar{display:none!important}
+/* --- audit fix: error 9 --- */
+html{scroll-padding-top:96px}
+.mk-find{scroll-margin-top:96px}
+/* --- audit fix: error 11 --- */
+.apk-game-card .gc-body b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+.apk-picks .apk-game-card .gc-train,.apk-games-grid .apk-game-card .gc-train{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* --- audit fix: error 15 (desktop only; see note) --- */
+@media (min-width:981px){.visitor-bar{position:sticky!important;top:66px;z-index:59}}
+.visitor-bar .wrap>div{overflow:visible;white-space:normal}
+/* --- audit fix: error 18 --- */
+[data-theme=dark] .mk-empty-tx,[data-theme=dark] .mk-empty-row b{color:#E4F3EE}
+[data-theme=dark] .mk-empty-hint{color:#C2E8DD}
+[data-theme=dark] .mk2-cta .mk2-cta-btn{color:#3a2802!important}
+/* --- audit fix: error 19 (CSS part; img attributes are a separate bundle edit) --- */
+.mk-blog-card-img,.mk-blog-feat-img{background:#E1F0EB}
+.mk-blog-card-img img,.mk-blog-feat-img img{background:#E1F0EB}
+/* --- audit fix: error 20 --- */
+.mk2-hero-logo{height:180px!important}
+@media (max-width:760px){.mk2-hero-logo{height:96px!important}}
 </style>
   <script type="module" crossorigin src="assets/index-DioF5Shr.js"></script>
   <link rel="modulepreload" crossorigin href="assets/vendor-react-wO_Kuur-.js">

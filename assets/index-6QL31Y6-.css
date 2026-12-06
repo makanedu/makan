@@ -7,3 +7,4 @@ body.mk-entry2-page{background:#fff}.e2{--t:#0E8577;--td:#0A6B5E;--tdd:#07554B;-
 
 .mk-dock-hide{opacity:0;pointer-events:none;transform:translateY(6px)}
 body:has(.g3-play) .visitor-bar,body:has(.g3-app-result) .visitor-bar{display:none!important}
+.mk-offers-h2{margin:0 0 12px;font-size:17px;font-weight:900}

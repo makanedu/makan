@@ -1,6 +1,6 @@
 /* مكان — service worker
    نسخة واحدة بتحل محل القديمة، وكاش قديم بيتشال عند التحديث. */
-const VERSION = 'makan-14';
+const VERSION = 'makan-15';
 const CORE = `core-${VERSION}`;
 const RUNTIME = `rt-${VERSION}`;
 

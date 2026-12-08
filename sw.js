@@ -1,6 +1,6 @@
 /* مكان — service worker
    نسخة واحدة بتحل محل القديمة، وكاش قديم بيتشال عند التحديث. */
-const VERSION = 'makan-30';
+const VERSION = 'makan-31';
 const CORE = `core-${VERSION}`;
 const RUNTIME = `rt-${VERSION}`;
 
@@ -60,18 +60,17 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // ملفات البناء (أسماؤها متغيرة مع كل نسخة): من الكاش الأول
+    // ملفات البناء: أسماؤها ثابتة في هذا النشر (تُعدَّل في مكانها)، فلا يجوز
+    // الاعتماد على الكاش أولًا — الشبكة أولًا، والكاش احتياطي عند انقطاع النت فقط.
     if (isAsset(url)) {
         event.respondWith((async () => {
             const cache = await caches.open(RUNTIME);
-            const hit = await cache.match(req);
-            if (hit) return hit;
             try {
                 const fresh = await fetch(req);
                 if (fresh && fresh.ok) cache.put(req, fresh.clone()).catch(() => null);
                 return fresh;
             } catch (e) {
-                return hit || Response.error();
+                return (await cache.match(req)) || Response.error();
             }
         })());
     }
